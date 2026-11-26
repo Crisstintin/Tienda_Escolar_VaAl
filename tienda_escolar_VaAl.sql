@@ -1,10 +1,4 @@
--- Taller Básico de PostgreSQL - PgAdmin 4
--- Base de datos: Tienda_Escolar
--- Ejecuta primero el CREATE DATABASE desde otra base (por ejemplo, postgres).
-
 CREATE DATABASE tienda_escolar;
-
--- En pgAdmin: conecta a tienda_escolar y ejecuta el resto del archivo.
 
 CREATE TABLE clientes (
     id_cliente SERIAL PRIMARY KEY,
@@ -34,7 +28,6 @@ CREATE TABLE ventas (
         FOREIGN KEY (id_producto) REFERENCES productos (id_producto)
 );
 
--- Datos de clientes. La consigna no proporciona correos, por eso se dejan NULL.
 INSERT INTO clientes (nombre, apellido, telefono) VALUES
     ('Juan', 'Pérez', '0991234567'),
     ('María', 'López', '0987654321'),
@@ -49,47 +42,42 @@ INSERT INTO productos (nombre, precio, stock, categoria) VALUES
     ('Monitor', 180.00, 8, 'Tecnología'),
     ('Impresora', 150.00, 5, 'Oficina');
 
--- La consigna no especifica registros para ventas. La tabla queda creada y vacía.
 
--- 4. Actividades SQL
-
--- 1. Mostrar todos los clientes registrados.
 SELECT * FROM clientes;
 
--- 2. Mostrar todos los productos.
+
 SELECT * FROM productos;
 
--- 3. Productos con precio mayor a $100.
+
 SELECT * FROM productos
 WHERE precio > 100;
 
--- 4. Productos con menos de 10 unidades en stock.
+
 SELECT * FROM productos
 WHERE stock < 10;
 
--- 5. Buscar producto por nombre (cambia el texto del parámetro).
+
 SELECT * FROM productos
 WHERE nombre ILIKE '%Laptop%';
 
--- 6. Actualizar el precio del Mouse a $15.
+
 UPDATE productos
 SET precio = 15.00
 WHERE nombre = 'Mouse';
 
--- 7. Aumentar el stock de la Laptop en 5 unidades.
+
 UPDATE productos
 SET stock = stock + 5
 WHERE nombre = 'Laptop';
 
--- 8. Eliminar un cliente de la tabla clientes.
--- Ejemplo: elimina a Carlos Vera solamente si no tiene ventas asociadas.
+
 DELETE FROM clientes
 WHERE nombre = 'Carlos' AND apellido = 'Vera';
 
--- 9. Productos ordenados de mayor a menor precio.
+
 SELECT * FROM productos
 ORDER BY precio DESC;
 
--- 10. Cantidad de productos existentes en la tienda.
+
 SELECT COUNT(*) AS total_productos
 FROM productos;
